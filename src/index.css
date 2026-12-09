@@ -1,0 +1,118 @@
+body {
+  background-color: #f4f7fe;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+/* Fix black focus square around Recharts Pie/Area charts */
+.recharts-wrapper,
+.recharts-wrapper:focus,
+.recharts-surface,
+.recharts-surface:focus,
+.recharts-sector:focus,
+svg:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.nexus-sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #162032;
+  color: #cbd5e1;
+  flex-shrink: 0;
+  transition: transform 0.25s ease-in-out;
+  z-index: 1045;
+}
+
+@media (max-width: 991.98px) {
+  .nexus-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+  }
+  .nexus-sidebar.show {
+    transform: translateX(0);
+  }
+  .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1040;
+  }
+}
+
+.nexus-sidebar .nav-link {
+  color: #94a3b8;
+  font-size: 0.9rem;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  transition: all 0.2s;
+}
+
+.nexus-sidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.nexus-sidebar .nav-link.active {
+  background-color: #2563eb;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.upgrade-box {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+.admin-profile-trigger {
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 6px;
+  transition: background-color 0.2s;
+}
+
+.admin-profile-trigger:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Hover Popovers for Bell & AS Avatar */
+.hover-dropdown-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.hover-dropdown-card {
+  position: absolute;
+  top: 115%;
+  right: 0;
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: all 0.18s ease;
+  z-index: 1050;
+}
+
+.hover-dropdown-wrapper:hover .hover-dropdown-card {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.kanban-col {
+  min-width: 270px;
+  background-color: #eef2f8;
+  border-radius: 12px;
+  min-height: 68vh;
+}
