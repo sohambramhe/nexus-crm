@@ -44,8 +44,8 @@ export default function AuthPage() {
     const handleDemoLogin = () => {
         setCurrentUser((prev) => ({
             ...prev,
-            name: 'Aarav Sharma',
-            email: 'aarav.sharma@nexuscrm.in',
+            name: 'Vedant Bramhe',
+            email: 'vedantbramhe@nexuscrm.in',
             picture: null,
             role: 'Admin',
         }));
@@ -88,7 +88,7 @@ export default function AuthPage() {
                                 <input
                                     type="text"
                                     className="form-control"
-                                    placeholder="Aarav Sharma"
+                                    placeholder="Vedant Bramhe"
                                     value={name}
                                     onChange={(e) => setName(e.target.value)}
                                     required

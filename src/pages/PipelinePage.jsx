@@ -13,7 +13,7 @@ export default function PipelinePage() {
   const handleCreate = (e) => {
     e.preventDefault();
     if (!title || !company) return;
-    addDeal({ title, company, amount: Number(amount) || 200000, stage: 'New Lead', owner: 'Aarav Sharma', closeDate: '2027-01-15' });
+    addDeal({ title, company, amount: Number(amount) || 200000, stage: 'New Lead', owner: 'Vedant Bramhe', closeDate: '2027-01-15' });
     setTitle(''); setCompany(''); setAmount('');
   };
 

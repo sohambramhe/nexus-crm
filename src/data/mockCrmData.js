@@ -1,5 +1,5 @@
 export const initialLeads = [
-  { id: 'L1', name: 'Vikramaditya Rao', company: 'Zomato Ltd', email: 'vikram@zomato.com', phone: '+91 98201 11223', source: 'Website', status: 'Hot', value: 450000, assignedTo: 'Aarav Sharma' },
+  { id: 'L1', name: 'Vikramaditya Rao', company: 'Zomato Ltd', email: 'vikram@zomato.com', phone: '+91 98201 11223', source: 'Website', status: 'Hot', value: 450000, assignedTo: 'Vedant Bramhe' },
   { id: 'L2', name: 'Ananya Deshmukh', company: 'TCS Digital', email: 'ananya.d@tcs.com', phone: '+91 98202 33445', source: 'Referral', status: 'Warm', value: 820000, assignedTo: 'Priya Deshmukh' },
   { id: 'L3', name: 'Siddharth Malhotra', company: 'Razorpay', email: 'sid@razorpay.com', phone: '+91 98203 55667', source: 'Social Media', status: 'Hot', value: 600000, assignedTo: 'Rohan Patil' },
   { id: 'L4', name: 'Meera Nair', company: 'Swiggy Instamart', email: 'meera@swiggy.in', phone: '+91 98204 77889', source: 'Website', status: 'Cold', value: 310000, assignedTo: 'Sneha Kulkarni' },
@@ -14,10 +14,10 @@ export const initialCustomers = [
 ];
 
 export const initialDeals = [
-  { id: 'D1', title: 'Cloud CRM Migration', company: 'Zomato Ltd', amount: 450000, stage: 'New Lead', owner: 'Aarav Sharma', closeDate: '2026-12-20' },
+  { id: 'D1', title: 'Cloud CRM Migration', company: 'Zomato Ltd', amount: 450000, stage: 'New Lead', owner: 'Vedant Bramhe', closeDate: '2026-12-20' },
   { id: 'D2', title: 'Annual Analytics Suite', company: 'TCS Digital', amount: 820000, stage: 'Qualified', owner: 'Priya Deshmukh', closeDate: '2026-12-28' },
   { id: 'D3', title: 'Payment Gateway API Sync', company: 'Razorpay', amount: 600000, stage: 'Proposal Sent', owner: 'Rohan Patil', closeDate: '2027-01-05' },
-  { id: 'D4', title: 'Enterprise Support License', company: 'Infosys BPM', amount: 1250000, stage: 'Won', owner: 'Aarav Sharma', closeDate: '2026-12-01' },
+  { id: 'D4', title: 'Enterprise Support License', company: 'Infosys BPM', amount: 1250000, stage: 'Won', owner: 'Vedant Bramhe', closeDate: '2026-12-01' },
   { id: 'D5', title: 'Marketing Automation Pack', company: 'Nykaa Retail', amount: 540000, stage: 'Proposal Sent', owner: 'Vikram Verma', closeDate: '2027-01-12' },
 ];
 
@@ -36,7 +36,7 @@ export const initialContacts = [
 ];
 
 export const initialTeam = [
-  { id: 'U1', name: 'Aarav Sharma', email: 'aarav@nexuscrm.in', role: 'Admin', dealsClosed: 28, revenue: 1850000, status: 'Online' },
+  { id: 'U1', name: 'Vedant Bramhe', email: 'aarav@nexuscrm.in', role: 'Admin', dealsClosed: 28, revenue: 1850000, status: 'Online' },
   { id: 'U2', name: 'Priya Deshmukh', email: 'priya@nexuscrm.in', role: 'Sales Manager', dealsClosed: 22, revenue: 1420000, status: 'Online' },
   { id: 'U3', name: 'Rohan Patil', email: 'rohan@nexuscrm.in', role: 'Sales Rep', dealsClosed: 19, revenue: 980000, status: 'In Meeting' },
   { id: 'U4', name: 'Sneha Kulkarni', email: 'sneha@nexuscrm.in', role: 'Sales Rep', dealsClosed: 15, revenue: 600000, status: 'Offline' },

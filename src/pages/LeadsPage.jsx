@@ -16,7 +16,7 @@ export default function LeadsPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    addLead({ ...formData, assignedTo: 'Aarav Sharma', value: Number(formData.value) });
+    addLead({ ...formData, assignedTo: 'Vedant Bramhe', value: Number(formData.value) });
     setFormData({ name: '', company: '', email: '', phone: '', source: 'Website', status: 'Hot', value: '' });
     setShowForm(false);
   };

@@ -4,9 +4,9 @@ import { initialLeads, initialCustomers, initialDeals, initialTasks, initialCont
 const CrmContext = createContext();
 
 const defaultUser = {
-  name: 'Aarav Sharma',
+  name: 'Vedant Bramhe',
   role: 'Admin',
-  email: 'aarav.sharma@nexuscrm.in',
+  email: 'vedantbramhe@nexuscrm.in',
   phone: '+91 98765 43210',
   department: 'Revenue & Sales Ops',
   location: 'Pune, Maharashtra',
