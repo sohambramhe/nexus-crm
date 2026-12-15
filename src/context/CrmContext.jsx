@@ -10,18 +10,18 @@ const defaultUser = {
   phone: '+91 98765 43210',
   department: 'Revenue & Sales Ops',
   location: 'Pune, Maharashtra',
-  picture: null,
+  lastLogin: 'Today, 09:45 AM',
 };
 
 export function CrmProvider({ children }) {
   const loadState = (key, fallback) => {
-    try {
-      const saved = localStorage.getItem(key);
-      return saved ? JSON.parse(saved) : fallback;
-    } catch {
-      return fallback;
-    }
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
   };
+
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return localStorage.getItem('nexus_auth') === 'true';
+  });
 
   const [leads, setLeads] = useState(() => loadState('nexus_leads', initialLeads));
   const [customers, setCustomers] = useState(() => loadState('nexus_customers', initialCustomers));
@@ -30,15 +30,47 @@ export function CrmProvider({ children }) {
   const [contacts, setContacts] = useState(() => loadState('nexus_contacts', initialContacts));
   const [team, setTeam] = useState(() => loadState('nexus_team', initialTeam));
   const [globalSearch, setGlobalSearch] = useState('');
-  const [activePlan, setActivePlan] = useState(() => loadState('nexus_plan', 'Starter'));
+  const [activePlan, setActivePlan] = useState('Starter');
   const [currentUser, setCurrentUser] = useState(() => loadState('nexus_user', defaultUser));
 
   useEffect(() => localStorage.setItem('nexus_leads', JSON.stringify(leads)), [leads]);
   useEffect(() => localStorage.setItem('nexus_customers', JSON.stringify(customers)), [customers]);
   useEffect(() => localStorage.setItem('nexus_deals', JSON.stringify(deals)), [deals]);
   useEffect(() => localStorage.setItem('nexus_tasks', JSON.stringify(tasks)), [tasks]);
-  useEffect(() => localStorage.setItem('nexus_plan', JSON.stringify(activePlan)), [activePlan]);
   useEffect(() => localStorage.setItem('nexus_user', JSON.stringify(currentUser)), [currentUser]);
+  useEffect(() => localStorage.setItem('nexus_auth', isAuthenticated ? 'true' : 'false'), [isAuthenticated]);
+
+  const signupUser = ({ name, email, company }) => {
+    const updatedUser = {
+      ...defaultUser,
+      name: name?.trim() || 'Soham Bramhe',
+      email: email?.trim() || 'sohambramhe010@gmail.com',
+      department: company?.trim() ? `${company.trim()} · Sales Ops` : 'Revenue & Sales Ops',
+      lastLogin: 'Just now',
+    };
+    setCurrentUser(updatedUser);
+    setIsAuthenticated(true);
+  };
+
+  const loginUser = ({ email }) => {
+    const updatedUser = {
+      ...currentUser,
+      email: email?.trim() || currentUser.email,
+      lastLogin: 'Just now',
+    };
+    setCurrentUser(updatedUser);
+    setIsAuthenticated(true);
+  };
+
+  const demoLogin = () => {
+    setCurrentUser(defaultUser);
+    setIsAuthenticated(true);
+  };
+
+  const logoutUser = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem('nexus_auth');
+  };
 
   const addLead = (lead) => setLeads([{ ...lead, id: `L${Date.now()}` }, ...leads]);
   const deleteLead = (id) => setLeads(leads.filter((l) => l.id !== id));
@@ -79,13 +111,16 @@ export function CrmProvider({ children }) {
     setContacts(initialContacts);
     setTeam(initialTeam);
     setActivePlan('Starter');
-    setCurrentUser(defaultUser);
-    localStorage.clear();
+    localStorage.removeItem('nexus_leads');
+    localStorage.removeItem('nexus_customers');
+    localStorage.removeItem('nexus_deals');
+    localStorage.removeItem('nexus_tasks');
   };
 
   return (
     <CrmContext.Provider
       value={{
+        isAuthenticated, signupUser, loginUser, demoLogin, logoutUser,
         leads, addLead, deleteLead, convertLeadToCustomer,
         customers, deals, moveDealStage, addDeal,
         tasks, toggleTask, addTask,

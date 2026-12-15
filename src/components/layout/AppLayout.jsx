@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Outlet, NavLink, useNavigate } from 'react-router-dom';
-import { googleLogout } from '@react-oauth/google';
 import {
   LayoutDashboard, Users, Building2, Kanban, CheckSquare,
   Contact, BarChart3, ShieldCheck, Settings, Search, Bell, Rocket,
@@ -9,7 +8,7 @@ import {
 import { useCrm } from '../../context/CrmContext';
 
 export default function AppLayout() {
-  const { tasks, globalSearch, setGlobalSearch, currentUser, activePlan } = useCrm();
+  const { tasks, globalSearch, setGlobalSearch, currentUser, activePlan, logoutUser } = useCrm();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [showAdminModal, setShowAdminModal] = useState(false);
   const navigate = useNavigate();
@@ -20,15 +19,6 @@ export default function AppLayout() {
     .map((n) => n[0])
     .join('')
     .toUpperCase();
-
-  const handleLogout = () => {
-    try {
-      googleLogout();
-    } catch (e) {
-      // Ignore if logged in via demo/email
-    }
-    navigate('/auth');
-  };
 
   const navItems = [
     { path: '/dashboard', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
@@ -53,7 +43,7 @@ export default function AppLayout() {
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && <div className="sidebar-backdrop d-lg-none" onClick={() => setSidebarOpen(false)} />}
 
-      {/* Left Dark Sidebar */}
+      {/* Left Sidebar */}
       <aside className={`nexus-sidebar d-flex flex-column p-3 ${sidebarOpen ? 'show' : ''}`}>
         <div className="d-flex align-items-center justify-content-between px-2 mb-4">
           <div className="d-flex align-items-center gap-2">
@@ -111,18 +101,9 @@ export default function AppLayout() {
           onClick={() => setShowAdminModal(true)}
           title="Click to view Admin details"
         >
-          {currentUser.picture ? (
-            <img
-              src={currentUser.picture}
-              alt={currentUser.name}
-              className="rounded-circle object-fit-cover flex-shrink-0"
-              style={{ width: 36, height: 36 }}
-            />
-          ) : (
-            <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style={{ width: 36, height: 36 }}>
-              {currentUser.name.charAt(0)}
-            </div>
-          )}
+          <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style={{ width: 36, height: 36 }}>
+            {currentUser.name.charAt(0)}
+          </div>
           <div className="overflow-hidden">
             <div className="text-white fw-semibold text-truncate" style={{ fontSize: '0.85rem' }}>{currentUser.name}</div>
             <div className="text-info d-flex align-items-center gap-1" style={{ fontSize: '0.72rem' }}>
@@ -185,44 +166,25 @@ export default function AppLayout() {
               </div>
             </div>
 
-            {/* User Avatar (Google Photo or AS Initials) with Hover Profile Card */}
+            {/* AS Avatar with Hover User Profile Card */}
             <div className="hover-dropdown-wrapper">
-              {currentUser.picture ? (
-                <img
-                  src={currentUser.picture}
-                  alt={currentUser.name}
-                  className="rounded-circle object-fit-cover border"
-                  style={{ width: 35, height: 35, cursor: 'pointer' }}
-                />
-              ) : (
-                <div
-                  className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold"
-                  style={{ width: 35, height: 35, fontSize: '0.85rem', cursor: 'pointer' }}
-                >
-                  {initials}
-                </div>
-              )}
+              <div
+                className="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center fw-bold"
+                style={{ width: 35, height: 35, fontSize: '0.85rem', cursor: 'pointer' }}
+              >
+                {initials}
+              </div>
 
               <div className="hover-dropdown-card p-3">
                 <div className="d-flex align-items-center gap-2 border-bottom pb-3 mb-2">
-                  {currentUser.picture ? (
-                    <img
-                      src={currentUser.picture}
-                      alt={currentUser.name}
-                      className="rounded-circle object-fit-cover"
-                      style={{ width: 42, height: 42 }}
-                    />
-                  ) : (
-                    <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style={{ width: 42, height: 42 }}>
-                      {initials}
-                    </div>
-                  )}
+                  <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style={{ width: 42, height: 42 }}>
+                    {initials}
+                  </div>
                   <div className="overflow-hidden">
                     <div className="fw-bold text-truncate">{currentUser.name}</div>
                     <div className="text-muted small text-truncate">{currentUser.email}</div>
                   </div>
                 </div>
-
                 <div className="small d-flex justify-content-between py-1">
                   <span className="text-muted">Role:</span>
                   <span className="badge bg-primary-subtle text-primary">{currentUser.role}</span>
@@ -231,7 +193,6 @@ export default function AppLayout() {
                   <span className="text-muted">Active Plan:</span>
                   <span className="fw-semibold text-success">{activePlan}</span>
                 </div>
-
                 <div className="d-flex gap-2 pt-2 border-top">
                   <button className="btn btn-outline-primary btn-sm flex-grow-1" onClick={() => setShowAdminModal(true)}>
                     Profile
@@ -239,8 +200,15 @@ export default function AppLayout() {
                   <button className="btn btn-light btn-sm flex-grow-1" onClick={() => navigate('/settings')}>
                     Settings
                   </button>
-                  <button className="btn btn-outline-danger btn-sm flex-grow-1 d-flex align-items-center justify-content-center gap-1" onClick={handleLogout}>
-                    <LogOut size={13} /> Logout
+                  <button
+                    className="btn btn-outline-danger btn-sm"
+                    title="Logout"
+                    onClick={() => {
+                      logoutUser();
+                      navigate('/signup');
+                    }}
+                  >
+                    <LogOut size={14} />
                   </button>
                 </div>
               </div>
@@ -265,18 +233,9 @@ export default function AppLayout() {
               </div>
               <div className="modal-body p-4">
                 <div className="d-flex align-items-center gap-3 mb-4 p-3 bg-light rounded-3">
-                  {currentUser.picture ? (
-                    <img
-                      src={currentUser.picture}
-                      alt={currentUser.name}
-                      className="rounded-circle object-fit-cover"
-                      style={{ width: 56, height: 56 }}
-                    />
-                  ) : (
-                    <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-4" style={{ width: 56, height: 56 }}>
-                      {initials}
-                    </div>
-                  )}
+                  <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-4" style={{ width: 56, height: 56 }}>
+                    {initials}
+                  </div>
                   <div>
                     <h5 className="fw-bold mb-1">{currentUser.name}</h5>
                     <span className="badge bg-primary me-2">{currentUser.role}</span>
