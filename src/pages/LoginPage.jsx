@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useGoogleLogin } from '@react-oauth/google';
 import { Mail, Lock, Zap } from 'lucide-react';
 import { useCrm } from '../context/CrmContext';
 
 export default function LoginPage() {
-    const { loginUser, demoLogin } = useCrm();
+    const { signupUser, loginUser, demoLogin } = useCrm();
     const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
@@ -15,7 +16,32 @@ export default function LoginPage() {
         navigate('/dashboard', { replace: true });
     };
 
-    const handleGoogleOrDemo = () => {
+    // Real Google OAuth Login Popup
+    const handleGoogleLogin = useGoogleLogin({
+        onSuccess: async (tokenResponse) => {
+            try {
+                const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                    headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
+                });
+                const profile = await res.json();
+                signupUser({
+                    name: profile.name,
+                    email: profile.email,
+                    company: 'Google Workspace',
+                });
+                navigate('/dashboard', { replace: true });
+            } catch (error) {
+                console.error('Google Login Error:', error);
+                alert('Google account details fetch karne mein error aaya.');
+            }
+        },
+        onError: () => {
+            alert('Google Sign-In cancel ya fail ho gaya.');
+        },
+    });
+
+    // Instant Demo Login
+    const handleDemoLogin = () => {
         demoLogin();
         navigate('/dashboard', { replace: true });
     };
@@ -31,9 +57,10 @@ export default function LoginPage() {
                     <p className="text-muted small mb-0">Sign in to your sales workspace</p>
                 </div>
 
+                {/* Real Google OAuth Button */}
                 <button
                     type="button"
-                    onClick={handleGoogleOrDemo}
+                    onClick={() => handleGoogleLogin()}
                     className="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2 py-2 rounded-3 mb-3 fw-medium"
                 >
                     <svg width="18" height="18" viewBox="0 0 48 48">
@@ -87,9 +114,10 @@ export default function LoginPage() {
                     </button>
                 </form>
 
+                {/* Demo Login Button */}
                 <button
                     type="button"
-                    onClick={handleGoogleOrDemo}
+                    onClick={handleDemoLogin}
                     className="btn btn-light border w-100 py-2 small fw-medium text-secondary d-flex align-items-center justify-content-center gap-1 mb-3"
                 >
                     <Zap size={14} className="text-warning" /> Instant Demo Login (No Password)
